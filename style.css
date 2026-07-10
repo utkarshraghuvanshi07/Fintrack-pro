@@ -1,0 +1,27 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.app_container{
+    height: 100%;
+    width: 100%;
+    background-color: rgb(3, 3, 60);
+}
+
+.app_container aside {
+    height: 100%;
+    width: 15%;
+    background-color: rgb(85, 16, 27);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
