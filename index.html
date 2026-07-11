@@ -3,32 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FinTrack Pro</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-     <div class="app_container">
-        <aside>
-            <div class="logo">
-                <i class="fa-solid fa-layer-group" style="width: 20px;"></i>
+    <div class="app-shell">
+
+        <!-- sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group"></i>
                 <div>
                     <h2>FinTrack Pro</h2>
-                    <p>Enterprice Finance</p>
+                    <p>Enterprise Finance</p>
                 </div>
             </div>
-            <div class="aside_menu">
-                <div class="menu">
-                    <button>Dashboard</button>
-                    <button>Settings</button>
-                </div>
-                 <div class="add_btn">
-                <button>+ Add transaction</button>
-            </div>
-            </div>
-           
+
+            <nav class="sidebar-nav">
+                <button class="nav-link active" data-page="dashboard">
+                    <i class="fa-solid fa-gauge"></i> Dashboard
+                </button>
+                <button class="nav-link" data-page="settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </button>
+            </nav>
+
+            <button id="openAddTransaction" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Add Transaction
+            </button>
         </aside>
-     </div>
+
+        <!-- main -->
+        <main class="main">
+
+            <!-- dashboard page ---------------------------------------------->
+            <section id="dashboard" class="page active">
+
+                <nav class="topbar">
+                    <h1>Utkarsh</h1>
+                    <button class="btn-ghost"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </nav>
+
+                <div class="page-heading">
+                    <h1>Financial Overview</h1>
+                    <p>Real-time tracking application</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-building-columns"></i></div>
+                        <p>Current Balance</p>
+                        <h3 id="statBalance">$0.00</h3>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon income"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <p>Total Income</p>
+                        <h3 id="statIncome">$0.00</h3>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon expense"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                        <p>Total Expense</p>
+                        <h3 id="statExpense">$0.00</h3>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <p>Total Transactions</p>
+                        <h3 id="statCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="bottom-grid">
+
+                    <div class="panel chart-panel">
+                        <div class="panel-header">
+                            <h3>Cash Flow Analysis</h3>
+                        </div>
+                        <canvas id="cashFlowChart"></canvas>
+                    </div>
+
+                    <div class="panel preferences-panel">
+                        <div class="panel-header">
+                            <h3>Preferences</h3>
+                        </div>
+                        <div class="preference-row">
+                            <h4>Dark Mode</h4>
+                            <button id="toggleDarkMode" class="btn-ghost">Change Mode</button>
+                        </div>
+                        <button id="resetData" class="btn-danger">Reset All Data</button>
+                    </div>
+
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-header">
+                        <h3>All Transactions</h3>
+                    </div>
+
+                    <div class="table-controls">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Search">
+                        </div>
+                        <select id="filterType">
+                            <option value="all">All Types</option>
+                            <option value="income">Income Only</option>
+                            <option value="expense">Expense Only</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsBody">
+                                <!-- rows added by JS -->
+                            </tbody>
+                        </table>
+                        <p id="emptyState" class="empty-state">No transactions yet. Add your first one.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- settings ----------------------------------------->
+            <section id="settings" class="page">
+
+                <nav class="topbar">
+                    <h1>Utkarsh</h1>
+                    <button class="btn-ghost"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </nav>
+
+                <div class="page-heading">
+                    <h1>Settings</h1>
+                    <p>Manage your account profile and app formatting.</p>
+                </div>
+
+                <div class="panel form-panel">
+                    <div class="panel-header">
+                        <h3>Profile Details</h3>
+                    </div>
+
+                    <form id="profileForm">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Your name">
+
+                        <label for="currency">Primary Currency</label>
+                        <select id="currency">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="JPY">JPY (¥)</option>
+                        </select>
+
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </form>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!------- add transaction model ----------------------------->
+    <div id="transactionModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add Transaction</h3>
+                <button id="closeModal" class="modal-close">&times;</button>
+            </div>
+
+            <form id="transactionForm">
+                <label>Type</label>
+                <div class="type-toggle">
+                    <button type="button" class="type-btn active" data-type="expense">Expense</button>
+                    <button type="button" class="type-btn" data-type="income">Income</button>
+                </div>
+
+                <label for="txDescription">Description</label>
+                <input type="text" id="txDescription" placeholder="e.g. Groceries" required>
+
+                <label for="txAmount">Amount</label>
+                <input type="number" id="txAmount" placeholder="0.00" step="0.01" required>
+
+                <label for="txDate">Date</label>
+                <input type="date" id="txDate" required>
+
+                <label for="txCategory">Category</label>
+                <select id="txCategory" required>
+                    <option value="" disabled selected>Select a category</option>
+                    <option value="Food & Dining">Food & Dining</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Recharge & Bills">Recharge & Bills</option>
+                    <option value="Petrol & Auto">Petrol & Auto</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit" class="btn-primary full-width">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+
     <script src="app.js"></script>
 </body>
 </html>
