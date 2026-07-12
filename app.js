@@ -1,8 +1,10 @@
+const body = document.querySelector("body");
+const sidebar = document.querySelector(".sidebar");
 const navLinks = document.querySelectorAll(".nav-link");
 const pages = document.querySelectorAll(".page");
 
 const Add = document.getElementById("Add");
-const closeModal = document.getElementById("closeModal");
+const closeform = document.getElementById("closeModal");
 const Modal = document.getElementById("Modal");
 const Form = document.getElementById("Form");
 Form.style.display = "flex";
@@ -15,7 +17,11 @@ const statCount = document.getElementById("statCount");
 
 const tableBody = document.getElementById("tableBody");
 
+const DarkMode = document.getElementById("DarkMode");
 const resetData = document.getElementById("resetData");
+const profileForm = document.getElementById("profileForm");
+const fullName = document.getElementById("fullName");
+const userNames = document.querySelectorAll(".userName");
 
 Add.addEventListener("click", () => {
   Modal.style.display = "flex";
@@ -89,14 +95,18 @@ updateChart();
 });
 
 
-let update = (index) =>{
-  Modal.style.display = "flex";
-  updateIndex = index;
-  Form[1].value = transactions[index].description;
-  Form[2].value = transactions[index].amount;
-  Form[3].value = transactions[index].date;
-  Form[4].value = transactions[index].category;
-}  
+let update = (index) => {
+
+    Modal.style.display = "flex";
+    updateIndex = index;
+
+    document.querySelector(`.type-btn[value="${transactions[index].type}"]`).click();
+
+    Form[2].value = transactions[index].description;
+    Form[3].value = transactions[index].amount;
+    Form[4].value = transactions[index].date;
+    Form[5].value = transactions[index].category;
+}
 
 let deletetranc = (index)=>{
   transactions.splice(index,1);
@@ -105,6 +115,7 @@ let deletetranc = (index)=>{
   updatestat();
   updateChart();
 }
+
 
 let updatestat = () => {
 
@@ -185,7 +196,54 @@ function updateChart() {
 
 updateChart();
 
+let savedName = localStorage.getItem("userName");
 
+if (savedName) {
+    userNames.forEach(function(name) {
+        name.innerHTML = savedName;
+    });
+
+    fullName.value = savedName;
+}
+
+profileForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = fullName.value;
+
+    localStorage.setItem("userName", name);
+
+    userNames.forEach(function(user) {
+        user.innerHTML = name;
+    });
+
+});
+
+navLinks.forEach(function(link){
+
+    link.addEventListener("click", function(){
+
+        navLinks.forEach(function(btn){
+            btn.classList.remove("active");
+        });
+
+        pages.forEach(function(page){
+            page.style.display = "none";
+        });
+
+        link.classList.add("active");
+
+        document.getElementById(link.dataset.page).style.display = "block";
+
+    });
+
+});
+
+DarkMode.addEventListener("click",()=>{
+   body.style.backgroundColor ="#060336"
+   sidebar.style.backgroundColor="#1a1377"
+})
 
 resetData.addEventListener("click",()=>{
     transactions.length =0;
@@ -194,4 +252,8 @@ resetData.addEventListener("click",()=>{
     ui();
     updateChart();
     updatestat();
+})
+
+closeform.addEventListener("click", ()=>{
+    Modal.style.display="none";
 })
