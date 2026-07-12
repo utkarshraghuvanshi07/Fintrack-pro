@@ -402,10 +402,6 @@ tbody button:hover {
     z-index: 100;
 }
 
-.modal-overlay.open {
-    display: flex;
-}
-
 .modal {
     background-color: #fff;
     border-radius: 14px;
@@ -432,20 +428,20 @@ tbody button:hover {
     line-height: 1;
 }
 
-#transactionForm {
+#Form {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-#transactionForm label {
+#Form label {
     font-size: 13px;
     font-weight: 500;
     margin-top: 12px;
 }
 
-#transactionForm input,
-#transactionForm select {
+#Form input,
+#Form select {
     border: 1px solid #dcdfe8;
     border-radius: 8px;
     padding: 10px 12px;

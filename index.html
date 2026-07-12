@@ -31,7 +31,7 @@
                 </button>
             </nav>
 
-            <button id="openAddTransaction" class="btn-primary">
+            <button id="Add" class="btn-primary">
                 <i class="fa-solid fa-plus"></i> Add Transaction
             </button>
         </aside>
@@ -125,8 +125,14 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="transactionsBody">
-                                <!-- rows added by JS -->
+                            <tbody id="tableBody">
+                                   <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td><button>delete</button><button>update</button></td>
+                                   </tr>
                             </tbody>
                         </table>
                         <p id="emptyState" class="empty-state">No transactions yet. Add your first one.</p>
@@ -176,18 +182,18 @@
     </div>
 
     <!------- add transaction model ----------------------------->
-    <div id="transactionModal" class="modal-overlay">
+    <div id="Modal" class="modal-overlay">
         <div class="modal">
             <div class="modal-header">
                 <h3>Add Transaction</h3>
                 <button id="closeModal" class="modal-close">&times;</button>
             </div>
 
-            <form id="transactionForm">
+            <form id="Form">
                 <label>Type</label>
                 <div class="type-toggle">
-                    <button type="button" class="type-btn active" data-type="expense">Expense</button>
-                    <button type="button" class="type-btn" data-type="income">Income</button>
+                    <button type="button" value="expense" class="type-btn active" data-type="expense">Expense</button>
+                    <button type="button" value="income" class="type-btn" data-type="income">Income</button>
                 </div>
 
                 <label for="txDescription">Description</label>
