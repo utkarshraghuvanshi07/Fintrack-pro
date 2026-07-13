@@ -241,8 +241,9 @@ navLinks.forEach(function(link){
 });
 
 DarkMode.addEventListener("click",()=>{
-   body.style.backgroundColor ="#060336"
-   sidebar.style.backgroundColor="#1a1377"
+   body.style.backgroundColor ="#412D15"
+   sidebar.style.backgroundColor="#1F150C"
+//    statdiv.style.backgroundColor="#E1DCC9"
 })
 
 resetData.addEventListener("click",()=>{
