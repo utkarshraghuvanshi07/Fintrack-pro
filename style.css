@@ -477,6 +477,152 @@ tbody button:hover {
     border-color: #b7e6c9;
 }
 
+/*   TRANSACTION UI IMPROVEMENTS */
+
+.category-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background-color: #f3f4f9;
+    color: #555b70;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.amount-income {
+    color: #1c9a52;
+    font-weight: 700;
+}
+
+.amount-expense {
+    color: #d6423b;
+    font-weight: 700;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-buttons button {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    transition: all 0.2s ease;
+}
+
+.action-buttons .edit-btn:hover {
+    background-color: #eef0f6;
+    color: #55101b;
+}
+
+.action-buttons .delete-btn:hover {
+    background-color: #fbe6e6;
+    color: #d6423b;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #fafbfc;
+}
+
+tbody td strong {
+    font-weight: 600;
+    color: #1f2333;
+}
+
+.empty-state {
+    border-top: 1px solid #f3f4f9;
+}
+
+
+/*   INPUT FOCUS */
+
+#Form input:focus,
+#Form select:focus,
+#profileForm input:focus,
+#profileForm select:focus,
+.search-bar:focus-within,
+#filterType:focus {
+    border-color: #55101b;
+    box-shadow: 0 0 0 3px rgba(85, 16, 27, 0.08);
+}
+
+
+/*   BUTTON HOVER */
+
+.btn-primary {
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-ghost {
+    transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+    border-color: #55101b;
+    color: #55101b;
+}
+
+
+/*   MODAL IMPROVEMENTS */
+
+.modal-overlay {
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    animation: modalOpen 0.2s ease;
+}
+
+@keyframes modalOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/*   SCROLLBAR */
+
+.table-wrap::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background-color: #dcdfe8;
+    border-radius: 10px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 /* responsive -----------*/
 @media (max-width: 900px) {
     .app-shell {
