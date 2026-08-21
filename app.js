@@ -1,4 +1,3 @@
-
 // DOM ELEMENTS
 
 const body = document.querySelector("body");
@@ -30,7 +29,28 @@ const resetData = document.getElementById("resetData");
 
 const profileForm = document.getElementById("profileForm");
 const fullName = document.getElementById("fullName");
+const currency = document.getElementById("currency");
 const userNames = document.querySelectorAll(".userName");
+
+// CURRENCY
+
+const currencySymbols = {
+  USD: "$",
+  EUR: "€",
+  GBP: "£",
+  INR: "₹",
+  JPY: "¥",
+};
+
+let selectedCurrency = localStorage.getItem("currency") || "USD";
+
+function getCurrencySymbol() {
+  return currencySymbols[selectedCurrency] || "$";
+}
+
+function formatAmount(amount) {
+  return `${getCurrencySymbol()}${Number(amount).toFixed(2)}`;
+}
 
 // MODAL
 
@@ -127,7 +147,7 @@ function ui() {
                 <td>${element.category}</td>
 
                 <td class="${amountClass}">
-                    ${amountPrefix}$${Number(element.amount).toFixed(2)}
+                       ${amountPrefix}${formatAmount(element.amount)}
                 </td>
 
                 <td>
@@ -291,11 +311,17 @@ function updatestat() {
 
   const balance = income - expense;
 
-  statIncome.innerHTML = `$${income.toFixed(2)}`;
+  // statIncome.innerHTML = `$${income.toFixed(2)}`;
 
-  statExpense.innerHTML = `-$${expense.toFixed(2)}`;
+  // statExpense.innerHTML = `-$${expense.toFixed(2)}`;
 
-  statBalance.innerHTML = `$${balance.toFixed(2)}`;
+  // statBalance.innerHTML = `$${balance.toFixed(2)}`;
+
+  statIncome.innerHTML = formatAmount(income);
+
+  statExpense.innerHTML = `-${formatAmount(expense)}`;
+
+  statBalance.innerHTML = formatAmount(balance);
 
   statCount.innerHTML = count;
 }
@@ -390,6 +416,10 @@ updateChart();
 
 const savedName = localStorage.getItem("userName");
 
+// Load saved currency
+
+currency.value = selectedCurrency;
+
 if (savedName) {
   userNames.forEach(function (name) {
     name.innerHTML = savedName;
@@ -407,11 +437,27 @@ profileForm.addEventListener("submit", function (event) {
     return;
   }
 
+  // Save name
+
   localStorage.setItem("userName", name);
+
+  // Save currency
+
+  selectedCurrency = currency.value;
+
+  localStorage.setItem("currency", selectedCurrency);
+
+  // Update username
 
   userNames.forEach(function (user) {
     user.innerHTML = name;
   });
+
+  // Update dashboard
+
+  ui();
+
+  updatestat();
 });
 
 // NAVIGATION
